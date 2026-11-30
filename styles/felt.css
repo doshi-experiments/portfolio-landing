@@ -4,7 +4,6 @@
    controls that press in. A divider reveals one face over the other; under 720px it becomes a
    two-position toggle. Design: the "Split portfolio plan" canvas, October 2026. */
 
-@font-face{font-family:"Host Grotesk";src:url("/fonts/host-grotesk-latin.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
 @font-face{font-family:Amiko;src:url("/versions/2025-framer/assets/fonts/amiko-600-devanagari.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"Playfair Display";src:url("/versions/2025-framer/assets/fonts/playfair-display-500-latin.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 
@@ -12,16 +11,18 @@
 
 :root{
   color-scheme:light;
-  --g0:#E7E4DE;--g1:#F1EEE9;--g2:#DAD6CE;--g3:#CFCAC1;
-  --ink:#262624;--ink2:#55524C;
+  /* Felt's surfaces and inks are the shared tokens; --g3 and the charcoal band are the
+     portfolio's own, redrawn for dark at the end of this file. */
+  --g0:var(--ds-surface-page);--g1:var(--ds-surface-raised);--g2:var(--ds-surface-inset);--g3:#CFCAC1;
+  --ink:var(--ds-text);--ink2:var(--ds-text-secondary);
   --dark:#33322F;--dark2:#3E3D39;--dark3:#2B2A27;--on:#ECE9E3;--on2:#B9B4AA;
-  /* The signal, from design system 0.7: a raspberry-to-brick gradient under white text, its solid
-     midpoint for dots and lines, the link red for focus, and a pale tint for selection. */
-  --sig:#CD354D;
-  --sig-grad:linear-gradient(120deg,#D2386B 0%,#C8312F 100%);
-  --on-sig:#FFFFFF;
-  --sig-tint:#EAC9CA;
-  --focus:#A22826;
+  /* The signal: a raspberry-to-brick gradient under white text, its solid midpoint for dots
+     and lines, the link red for focus, and the selection tint, all from the shared tokens. */
+  --sig:var(--ds-action-primary);
+  --sig-grad:var(--ds-action-gradient);
+  --on-sig:var(--ds-action-text);
+  --sig-tint:var(--ds-selection);
+  --focus:var(--ds-focus);
   --soft:cubic-bezier(.2,.7,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
   --gut:clamp(20px,6.67vw,96px);
   --sans:"Host Grotesk",system-ui,sans-serif;
@@ -40,11 +41,12 @@ a{color:inherit;text-decoration:none}
 .skip{position:fixed;top:12px;left:16px;z-index:50;padding:10px 18px;border-radius:999px;background:var(--g1);color:var(--ink);font-weight:600;box-shadow:var(--raised);transform:translateY(-200%)}
 .skip:focus{transform:none}
 
-/* Felt: a fibre grain and a slow mottle, tiled, on every woollen surface */
-.fibre{position:relative;isolation:isolate}
-.fibre::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background-image:url("/felt/fibre.svg");background-size:240px;mix-blend-mode:multiply;opacity:.13}
+/* Felt: a fibre grain and a slow mottle, tiled, on every woollen surface. The class is wool,
+   not fibre, because the shared Tailwind theme has its own fibre utility. */
+.wool{position:relative;isolation:isolate}
+.wool::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background-image:url("/felt/fibre.svg");background-size:240px;mix-blend-mode:multiply;opacity:.13}
 .mottle::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("/felt/mottle.svg");background-size:960px;mix-blend-mode:soft-light;opacity:.5}
-.on-dark.fibre::before{mix-blend-mode:overlay;opacity:.22}
+.on-dark.wool::before{mix-blend-mode:overlay;opacity:.22}
 .on-dark.mottle::after{opacity:.35}
 
 /* ---------- The split ---------- */
@@ -112,7 +114,7 @@ a{color:inherit;text-decoration:none}
 /* Phone: a felt toggle in a recessed track */
 .toggle-rail{display:none;position:absolute;top:72px;bottom:0;left:16px;right:16px;z-index:6;pointer-events:none}
 .toggle{position:sticky;top:12px;display:flex;gap:6px;height:56px;padding:6px;border-radius:999px;background:var(--g2);box-shadow:inset 0 2px 6px rgba(38,38,36,.32),0 10px 24px -12px rgba(0,0,0,.6);pointer-events:auto}
-.seg{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;display:flex;align-items:center;justify-content:center;gap:10px;font:500 15px/1 var(--sans);color:var(--ink2);cursor:pointer;transition:background-color 240ms var(--soft),box-shadow 240ms var(--soft),color 240ms ease}
+.seg{flex:1;min-height:44px;padding:1px 6px;border:0;border-radius:999px;background:transparent;display:flex;align-items:center;justify-content:center;gap:10px;font:500 15px/1 var(--sans);color:var(--ink2);cursor:pointer;transition:background-color 240ms var(--soft),box-shadow 240ms var(--soft),color 240ms ease}
 .seg i{width:9px;height:9px;border-radius:50%;background:var(--on2);transition:background-color 240ms ease}
 .seg[aria-pressed="true"]{background:var(--g1);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 1px rgba(38,38,36,.08),0 6px 10px -6px rgba(38,38,36,.55)}
 .seg[aria-pressed="true"] i{background:var(--sig)}
@@ -487,3 +489,48 @@ a{color:inherit;text-decoration:none}
 .lc-win,.obj-win{--sig:#E89D9C}
 
 .nx:is(:hover,:focus-visible) .rnd svg,.h-row:is(:hover,:focus-visible) .h-see .rnd svg{stroke:var(--on-sig)}
+
+/* ---------- Dark: the same felt in charcoal ----------
+   For anyone whose appearance is Dark: the shared System / Light / Dark setting, saved across
+   the public sites and stamped on the root before first paint. The page, raised and inset
+   surfaces, inks, signal and focus already follow the shared tokens. What is redrawn here: the
+   charcoal band, which is the dark page colour itself, sinks a step so it still reads as a
+   recess; shadows go black; the white top highlights go faint; stitches and hairlines turn
+   light; and the wool blends as it does on the band. Each rule repeats a light rule above
+   under :where([data-theme="dark"]), so it keeps that rule's specificity and wins by order. */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --g3:#4A4844;
+  --dark:#262522;
+  --raised:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(236,233,227,.08),0 18px 30px -24px rgba(0,0,0,.8);
+}
+:where([data-theme="dark"]) .wool::before{mix-blend-mode:overlay;opacity:.22}
+:where([data-theme="dark"]) .mottle::after{opacity:.35}
+:where([data-theme="dark"]) .knob{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(236,233,227,.16),0 10px 18px -8px rgba(0,0,0,.7)}
+:where([data-theme="dark"]) .yr-now{box-shadow:0 0 0 1px rgba(236,233,227,.16)}
+:where([data-theme="dark"]) .pane-r{background:rgba(62,61,57,.5);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(236,233,227,.08),0 40px 80px -30px rgba(0,0,0,.75)}
+:where([data-theme="dark"]) .pane-r::after{border-color:rgba(236,233,227,.14)}
+:where([data-theme="dark"]) .pane-r .pane-hint{background:rgba(236,233,227,.08)}
+:where([data-theme="dark"]) .toggle{box-shadow:inset 0 2px 6px rgba(0,0,0,.5),0 10px 24px -12px rgba(0,0,0,.7)}
+:where([data-theme="dark"]) .seg i{background:#6F6B64}
+:where([data-theme="dark"]) .seg[aria-pressed="true"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(236,233,227,.1),0 6px 10px -6px rgba(0,0,0,.7)}
+:where([data-theme="dark"]) .felt::after,:where([data-theme="dark"]) .stitch::after{border-color:rgba(236,233,227,.12)}
+:where([data-theme="dark"]) .rnd{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(236,233,227,.1),0 6px 10px -6px rgba(0,0,0,.65)}
+:where([data-theme="dark"]) .num{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(236,233,227,.1),0 5px 8px -5px rgba(0,0,0,.6)}
+:where([data-theme="dark"]) .h-links a::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(236,233,227,.1),0 8px 14px -8px rgba(0,0,0,.65)}
+:where([data-theme="dark"]) .h-links a:focus-visible::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 3px var(--focus),0 8px 14px -8px rgba(0,0,0,.65)}
+:where([data-theme="dark"]) .h-obj{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(236,233,227,.08),0 30px 50px -30px rgba(0,0,0,.8),0 8px 16px -10px rgba(0,0,0,.45)}
+:where([data-theme="dark"]) .key{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(236,233,227,.1),0 8px 14px -8px rgba(0,0,0,.65)}
+:where([data-theme="dark"]) .key[aria-pressed="true"]{box-shadow:inset 0 2px 4px rgba(0,0,0,.4),0 0 0 1px rgba(236,233,227,.06)}
+:where([data-theme="dark"]) .h-row:hover,:where([data-theme="dark"]) .h-row:focus-visible{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(236,233,227,.1),0 28px 40px -26px rgba(0,0,0,.85)}
+:where([data-theme="dark"]) .h-art figcaption{background:rgba(62,61,57,.92)}
+:where([data-theme="dark"]) .h-tags li{box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+:where([data-theme="dark"]) .h-foot::before{border-top-color:rgba(236,233,227,.18)}
+:where([data-theme="dark"]) .ex{box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+:where([data-theme="dark"]) .chips li{box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+:where([data-theme="dark"]) .av{box-shadow:inset 0 2px 5px rgba(0,0,0,.45)}
+:where([data-theme="dark"]) .meter{box-shadow:inset 0 1px 3px rgba(0,0,0,.45)}
+:where([data-theme="dark"]) .rail::before{box-shadow:inset 0 1px 2px rgba(0,0,0,.45)}
+:where([data-theme="dark"]) .bead{box-shadow:0 2px 4px rgba(0,0,0,.5)}
+:where([data-theme="dark"]) .stn::before{box-shadow:0 0 0 1px rgba(236,233,227,.2),0 2px 3px rgba(0,0,0,.4)}
+:where([data-theme="dark"]) .knob:focus-visible{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(236,233,227,.16),0 0 0 9px var(--g1),0 10px 18px -8px rgba(0,0,0,.7)}

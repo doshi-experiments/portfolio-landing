@@ -7,12 +7,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify shared release integrity (live site and archived versions)
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      # npm ci checks the design-system tarball against the lockfile's integrity hash.
+      - run: npm ci
+      - run: npm run build
+      - name: Verify archived shared releases are untouched
         run: |
           python3 - <<'PYTHON'
           import hashlib, json, pathlib
           found = 0
-          for release_path in sorted(pathlib.Path(".").rglob("release.json")):
+          for release_path in sorted(pathlib.Path("public").rglob("release.json")):
               root = release_path.parent
               if root.name != "design-system":
                   continue
@@ -21,9 +28,9 @@ jobs:
                   assert hashlib.sha256((root / name).read_bytes()).hexdigest() == expected, f"{root}/{name}"
               found += 1
               print(f"{root}: {release['version']} ok")
-          assert found >= 2, "expected the live snapshot and at least one archived snapshot"
+          assert found >= 1, "expected at least one archived snapshot"
           PYTHON
-      - name: Verify local references and archive containment
+      - name: Verify local references in the build and archive containment
         run: node tools/check-links.mjs
       - name: Verify the 2025 study copies match the archive
         run: node tools/copy-2025-studies.mjs --check

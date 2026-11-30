@@ -6,11 +6,12 @@
 // The archive keeps its own links, so a reader who enters it from /versions/ stays in 2025. Assets,
 // styles and scripts stay in the archive and are shared. Rerun after editing an archived study;
 // --check fails when a copy is out of date, and CI runs it.
+// The archive and the copies live in public/, which the build copies byte for byte.
 // Run from anywhere: node tools/copy-2025-studies.mjs [--check]
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 
-const root = resolve(dirname(new URL(import.meta.url).pathname), '..');
+const root = resolve(dirname(new URL(import.meta.url).pathname), '..', 'public');
 const archive = '/versions/2025-framer/';
 const pages = {
   shipment: 'shipment/2025', genai: 'genai/2025', healthcare: 'healthcare/2025',

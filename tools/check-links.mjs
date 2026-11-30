@@ -1,22 +1,22 @@
 #!/usr/bin/env node
-// Checks the files that deploy: every local reference resolves to a file, and each archived
-// version under versions/<slug>/ only points inside itself, back home, or to the version history.
-// Run from anywhere: node tools/check-links.mjs
+// Checks the built site in dist/, which is exactly what deploys: every local reference resolves to
+// a file, and each archived version under versions/<slug>/ only points inside itself, back home,
+// or to the version history. Build first: npm run build && node tools/check-links.mjs
 import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs';
 import {dirname, join, relative, resolve, sep} from 'node:path';
 
-const root = resolve(dirname(new URL(import.meta.url).pathname), '..');
-const roots = ['index.html', 'portfolio.css', 'portfolio.js', 'split.js', 'favicon.svg', 'fonts', 'felt', 'shipment', 'genai', 'healthcare', 'household', '2025', 'design-system', 'versions'];
+const root = resolve(dirname(new URL(import.meta.url).pathname), '..', 'dist');
+if (!existsSync(join(root, 'index.html'))) {
+  console.error('dist/ has no build. Run npm run build first.');
+  process.exit(1);
+}
+const roots = readdirSync(root);
 const failures = [];
 let files = 0, refs = 0;
 
-const assetsignore = readFileSync(join(root, '.assetsignore'), 'utf8').split('\n').map(line => line.trim());
-for (const name of roots) {
-  const isDir = statSync(join(root, name)).isDirectory();
-  for (const line of isDir ? [`!${name}/`, `!${name}/**`] : [`!${name}`]) {
-    if (!assetsignore.includes(line)) failures.push(`.assetsignore lacks "${line}", so ${name} would not deploy`);
-  }
-}
+// Repository notes inside the archives stay out of the deployment.
+const assetsignore = existsSync(join(root, '.assetsignore')) ? readFileSync(join(root, '.assetsignore'), 'utf8').split('\n').map(line => line.trim()) : [];
+for (const line of ['versions/**/README.md', 'versions/**/SOURCES.md']) if (!assetsignore.includes(line)) failures.push(`dist/.assetsignore lacks "${line}"`);
 
 function walk(path, out) {
   if (statSync(path).isDirectory()) for (const entry of readdirSync(path)) walk(join(path, entry), out);
@@ -27,7 +27,8 @@ function walk(path, out) {
 const rel = file => relative(root, file).split(sep).join('/');
 
 function check(file, ref) {
-  if (!ref || ref.startsWith('#') || ref.startsWith('//') || /^[a-z][a-z0-9+.-]*:/i.test(ref)) return;
+  // %23 is an encoded #: a reference inside an inlined SVG, such as a filter's url(%23f).
+  if (!ref || ref.startsWith('#') || ref.startsWith('%23') || ref.startsWith('//') || /^[a-z][a-z0-9+.-]*:/i.test(ref)) return;
   refs++;
   const clean = ref.split('#')[0].split('?')[0];
   const archive = rel(file).match(/^versions\/([^/]+)\//);

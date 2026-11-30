@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-project="portfolio" class="no-js">
+<html lang="en" data-project="portfolio" data-density="comfortable" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,10 +8,9 @@
 <meta name="theme-color" content="#E7E4DE">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preload" href="/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/portfolio.css">
-<link rel="stylesheet" href="/household/household.css">
+<link rel="stylesheet" href="/household/page.css">
 <script type="module" src="/household/household.js"></script>
+<script type="module" src="/appearance.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -25,7 +24,7 @@
   </defs>
 </svg>
 
-<div class="hh fibre mottle">
+<div class="hh wool mottle">
   <header class="f-head wrap">
     <a href="/" class="f-name"><span class="pwr live" aria-hidden="true"></span>Rishabh Doshi</a>
     <nav class="f-nav keep" aria-label="Main"><a href="/#work">Work</a><a href="/#lab" class="wide">Experiments</a><a href="mailto:hello@rishabhdoshi.com">Email</a></nav>
@@ -44,7 +43,7 @@
           <h1 class="rise" style="animation-delay:180ms">How much should a house decide for itself?</h1>
           <p class="c-lede rise" style="animation-delay:260ms">My house runs on software I designed and had built: a family chat, a bear lookout, chores that nag, two LED panels, a budget, and one design system under all of it. Each answers that question differently, on purpose.</p>
         </div>
-        <div class="spec felt fibre stitch rise" style="animation-delay:340ms">
+        <div class="spec felt wool stitch rise" style="animation-delay:340ms">
           <div class="spec-top"><span>Spec</span><span class="pwr sm" aria-hidden="true"></span></div>
           <dl><dt>Role</dt><dd>Designer, product owner and the person who reviews every plan</dd><dt>Users</dt><dd>Two people and two dogs: one genius, one shared brain cell</dd><dt>Built</dt><dd>July to October 2026, mostly after dinner</dd><dt>AI in the room</dt><dd>Claude Code builds. I decide what gets built, and what to borrow instead.</dd></dl>
         </div>
@@ -92,7 +91,7 @@
 
       <section class="sec" id="ch-question" data-ch data-num="The question" data-title="Who gets the last word?">
         <div class="ttl"><span class="eye"><span class="pwr sm" aria-hidden="true"></span>The question</span><h2>Who gets the last word?</h2></div>
-        <div class="dial felt fibre stitch" role="img" aria-label="A scale from the software decides to a person decides, with five apps placed along it">
+        <div class="dial felt wool stitch" role="img" aria-label="A scale from the software decides to a person decides, with five apps placed along it">
           <div class="ends"><span>The software decides</span><span>A person decides</span></div>
           <div class="track"><i style="left:6%"></i><i style="left:28%"></i><i class="hot" style="left:50%"></i><i style="left:72%"></i><i style="left:94%"></i></div>
           <div class="stops">
@@ -128,7 +127,7 @@
         <div class="txt">
           <div class="col">
             <p class="intro">Every message to the family chat goes to a language model first. It reads the last day of conversation and picks actions from a fixed list, and the code that already worked does the job. It always answers, even if the answer is that it can’t open voice notes.</p>
-            <div class="moment felt fibre stitch"><small><span class="pwr sm" aria-hidden="true"></span>Why a chat</small><p>Our chores lived in four places: a list app, Home Assistant’s to-dos, the recipe app and a recurring calendar invite. Keeping track meant checking all four. The group chat was the one place everyone already was.</p></div>
+            <div class="moment felt wool stitch"><small><span class="pwr sm" aria-hidden="true"></span>Why a chat</small><p>Our chores lived in four places: a list app, Home Assistant’s to-dos, the recipe app and a recurring calendar invite. Keeping track meant checking all four. The group chat was the one place everyone already was.</p></div>
           </div>
           <div class="col">
             <h3>What it will and won’t do on its own</h3>
@@ -164,7 +163,7 @@
             <p class="note"><b>At night,</b> uncertain checks are written down and reported when night mode ends, or the moment someone opens a yard door.</p>
           </div>
           <div class="col">
-            <div class="moment felt fibre stitch"><small><span class="pwr sm" aria-hidden="true"></span>What actually happened</small><p>We’ve seen a bear a few times now. Each time the house said so out loud, and nobody went outside until it had gone.</p></div>
+            <div class="moment felt wool stitch"><small><span class="pwr sm" aria-hidden="true"></span>What actually happened</small><p>We’ve seen a bear a few times now. Each time the house said so out loud, and nobody went outside until it had gone.</p></div>
             <p class="pull"><span class="pwr" aria-hidden="true"></span><span>“Bear detection should lean toward false positives.”<small>A standing rule in the house’s automation notes. When the yard is quiet, the tablet says: “Nothing but squirrels gossiping out front.”</small></span></p>
           </div>
         </div>
@@ -172,14 +171,14 @@
 
       <section class="sec" id="ch-tasks" data-ch data-num="Chapter 3 of 5" data-title="Tasks: a reminder that lets you breathe">
         <div class="ttl"><span class="eye"><span class="pwr sm" aria-hidden="true"></span>Chapter 3 of 5 · Tasks · Nags until done</span><h2>A reminder that lets you breathe</h2></div>
-        <figure class="shot felt fibre stitch">
+        <figure class="shot felt wool stitch">
           <video src="/household/tasks-board.mp4" poster="/household/tasks-board.jpg" width="1280" height="620" autoplay muted loop playsinline data-recording="tasks" aria-label="A task card dragged from Low to High, then marked Done, and a cartoon dog pops up"></video>
           <figcaption><span>Drag to reprioritise. Done earns a small dog moment. Invented tasks, real app.</span><button type="button" class="big" data-enlarge="tasks"><svg aria-hidden="true"><use href="#grow"></use></svg>Enlarge</button></figcaption>
         </figure>
         <div class="txt">
           <div class="col">
             <p class="intro">We tried two list apps side by side for a week. Neither did repeats or reminders the way a house needs, so the lists moved into an app built for this one. The chat and the web app are two doors to the same lists.</p>
-            <div class="moment felt fibre stitch"><small><span class="pwr sm" aria-hidden="true"></span>What actually happened</small><p>The dog-food alarm had no snooze, so people turned it off, and then forgot. Snooze is a temporary no: the reminder comes back. Whiskey, a husky and Great Pyrenees mix, has a single brain cell she usually loans out. It is always back in time for dinner.</p></div>
+            <div class="moment felt wool stitch"><small><span class="pwr sm" aria-hidden="true"></span>What actually happened</small><p>The dog-food alarm had no snooze, so people turned it off, and then forgot. Snooze is a temporary no: the reminder comes back. Whiskey, a husky and Great Pyrenees mix, has a single brain cell she usually loans out. It is always back in time for dinner.</p></div>
           </div>
           <div class="col">
             <h3>How the reminders behave</h3>
@@ -192,7 +191,7 @@
             <div class="pills"><span class="pill"><b>74</b>items moved in from four apps, in one evening</span><span class="pill"><b>24</b>chores on repeat</span></div>
           </div>
         </div>
-        <div class="meds felt fibre stitch" role="img" aria-label="Before: a calendar invite on the 1st of every month, so doses drift and two land 22 days apart. After: Tasks counts 30 days from the last dose, so every gap is 30 days.">
+        <div class="meds felt wool stitch" role="img" aria-label="Before: a calendar invite on the 1st of every month, so doses drift and two land 22 days apart. After: Tasks counts 30 days from the last dose, so every gap is 30 days.">
           <h3>Monthly dog meds, before and after</h3>
           <div class="months"><span></span><span>August</span><span>September</span><span>October</span><span>November</span></div>
           <div class="mrow"><div class="mlab"><span class="tag before">BEFORE</span>The 1st of every month<small>A recurring calendar invite</small></div>
@@ -205,7 +204,7 @@
 
       <section class="sec" id="ch-finance" data-ch data-num="Chapter 4 of 5" data-title="Finance: never guesses alone">
         <div class="ttl"><span class="eye"><span class="pwr sm" aria-hidden="true"></span>Chapter 4 of 5 · Finance · Only suggests</span><h2>A budget that never guesses alone</h2></div>
-        <figure class="shot felt fibre stitch">
+        <figure class="shot felt wool stitch">
           <video src="/household/finance-review.mp4" poster="/household/finance-review.jpg" width="1440" height="900" autoplay muted loop playsinline data-recording="finance" aria-label="Choosing categories for four transactions, reviewing a changed transaction, confirming a transfer between accounts, then the confirm screen"></video>
           <figcaption><span>Categories, then changes, then transfers. Confirm stays locked until everything has been looked at. Synthetic data.</span><button type="button" class="big" data-enlarge="finance"><svg aria-hidden="true"><use href="#grow"></use></svg>Enlarge</button></figcaption>
         </figure>
@@ -218,7 +217,7 @@
       </section>
     </div>
 
-    <section class="band fibre mottle on-dark" id="ch-led" data-ch data-num="Interlude" data-title="The LED panels" aria-label="The LED panels">
+    <section class="band wool mottle on-dark" id="ch-led" data-ch data-num="Interlude" data-title="The LED panels" aria-label="The LED panels">
       <div class="wrap led">
         <img src="/household/fireworks.webp" width="384" height="384" alt="Fireworks on a 64 by 64 LED panel" loading="lazy">
         <div><span class="eye"><span class="pwr sm" aria-hidden="true"></span>Interlude · Just does it</span><h2>And then there are the LED panels</h2><p>Two 64 × 64 panels at home. Ask the chat for “fireworks on my matrix” and a small service has an AI pick a GIF, shrinks it to 64 pixels, plays it, and puts back whatever was there before. No confirmation, no review. Some things should just happen. They are also the only fireworks Mr Frodo Baggins approves of.</p></div>
@@ -252,8 +251,8 @@
       <section class="sec" id="ch-broke" data-ch data-num="Living with it" data-title="What broke, and what’s next">
         <div class="ttl"><span class="eye"><span class="pwr sm" aria-hidden="true"></span>Living with it · What broke, and what’s next</span><h2>What broke</h2></div>
         <div class="bt">
-          <div class="dk fibre stitch on-dark"><small>A PASTED CHECKLIST</small><h3>Eight bullets, two jobs lost</h3><p>Two lines lost their second job and every schedule was dropped. <b>Now</b> every bullet is checked against what was added, and anything missed is named in the reply.</p></div>
-          <div class="dk fibre stitch on-dark"><small>A LATE SUMMARY</small><h3>An evening summary at 23:03</h3><p>A catch-up window was still open. <b>Now</b> quiet follows night mode, every send is logged, and a missed slot is skipped after three hours.</p></div>
+          <div class="dk wool stitch on-dark"><small>A PASTED CHECKLIST</small><h3>Eight bullets, two jobs lost</h3><p>Two lines lost their second job and every schedule was dropped. <b>Now</b> every bullet is checked against what was added, and anything missed is named in the reply.</p></div>
+          <div class="dk wool stitch on-dark"><small>A LATE SUMMARY</small><h3>An evening summary at 23:03</h3><p>A catch-up window was still open. <b>Now</b> quiet follows night mode, every send is logged, and a missed slot is skipped after three hours.</p></div>
         </div>
         <p class="note">Software for your own house gets reviewed by its users at breakfast.</p>
         <div class="txt" style="padding-top:24px">
@@ -268,7 +267,7 @@
         </div>
       </section>
 
-      <nav class="c-next" aria-label="More case studies"><a href="/healthcare/" class="nx felt fibre stitch"><span><small>Previous · Case 03</small>Healthcare and Benefits</span><span class="rnd" aria-hidden="true"><svg aria-hidden="true"><use href="#back"></use></svg></span></a><a href="/shipment/" class="nx felt fibre stitch"><span><small>Back to the start · Case 01</small>Truck &amp; Driver Management</span><span class="rnd" aria-hidden="true"><svg aria-hidden="true"><use href="#arrow"></use></svg></span></a></nav>
+      <nav class="c-next" aria-label="More case studies"><a href="/healthcare/" class="nx felt wool stitch"><span><small>Previous · Case 03</small>Healthcare and Benefits</span><span class="rnd" aria-hidden="true"><svg aria-hidden="true"><use href="#back"></use></svg></span></a><a href="/shipment/" class="nx felt wool stitch"><span><small>Back to the start · Case 01</small>Truck &amp; Driver Management</span><span class="rnd" aria-hidden="true"><svg aria-hidden="true"><use href="#arrow"></use></svg></span></a></nav>
     </div>
   </main>
 
@@ -280,6 +279,7 @@
       <a href="https://github.com/doshi-experiments" target="_blank" rel="noopener noreferrer">GitHub<svg aria-hidden="true"><use href="#out"></use></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
     </nav>
     <a href="/#work" class="f-link" style="color:var(--ink2)">Back to the work</a>
+    <label class="flex items-center gap-2.5 text-ink-secondary text-[.875rem] font-medium"><span>Appearance</span><select data-appearance class="box-border block flex-none w-28 min-w-0 max-w-full min-h-11 px-3.5 py-2 border border-line rounded-pill text-ink pressed font-semibold text-[.9375rem] leading-[1.55] cursor-pointer appearance-auto [&_option]:text-ink [&_option]:bg-overlay focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
   </footer>
 </div>
 

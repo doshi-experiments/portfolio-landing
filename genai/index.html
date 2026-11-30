@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-project="portfolio">
+<html lang="en" data-project="portfolio" data-density="comfortable">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#E7E4DE">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preload" href="/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/portfolio.css">
+<link rel="stylesheet" href="/styles/site.css">
 <script type="module" src="/split.js"></script>
+<script type="module" src="/appearance.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -27,7 +27,7 @@
   <div class="faces">
 
     <!-- Now: the same project, re-cut in felt -->
-    <div class="now fibre mottle">
+    <div class="now wool mottle">
       <header class="f-head wrap">
         <a href="/" class="f-name"><span class="pwr live" aria-hidden="true"></span>Rishabh Doshi</a>
         <nav class="f-nav keep" aria-label="Main"><a href="/#work">Work</a><a href="/#lab" class="wide">Experiments</a><a href="mailto:hello@rishabhdoshi.com">Email</a></nav>
@@ -42,24 +42,24 @@
               <h1 class="rise" style="animation-delay:180ms">Redefining the travel insurance claims process with generative AI.</h1>
               <p class="c-lede rise" style="animation-delay:260ms">Travel insurance claims in the US are complex, slow and paperwork-heavy, which leads to delays, denials and dissatisfaction. The goal: upload your documents, and let the app work out the claim, file it, and keep you posted.</p>
             </div>
-            <div class="spec felt fibre stitch rise" style="animation-delay:340ms">
+            <div class="spec felt wool stitch rise" style="animation-delay:340ms">
               <div class="spec-top"><span>Spec</span><span class="pwr sm" aria-hidden="true"></span></div>
               <dl><dt>Role</dt><dd>Lead UX Designer</dd><dt>Team</dt><dd>3 designers</dd><dt>Duration</dt><dd>1 week</dd><dt>Sector</dt><dd>Insurance</dd><dt>Format</dt><dd>Hackathon, native app</dd><dt>AI in the room</dt><dd>In the product, and Midjourney for visual inspiration</dd></dl>
             </div>
           </section>
 
-          <figure class="fig felt fibre stitch">
+          <figure class="fig felt wool stitch">
             <img src="/versions/2025-framer/assets/travel-claims.webp" width="1024" height="1024" alt="A small robot holding an umbrella while standing on a phone">
             <figcaption>Illustration made with Midjourney. Hover for colour.</figcaption>
           </figure>
 
         <section class="c-sec">
           <div class="c-sh"><h2>What travellers want</h2><p>A quick market study came first. Three things kept coming up, and three openings for the business.</p></div>
-          <ol class="grid3"><li class="tile felt fibre stitch"><span class="num" aria-hidden="true">1</span><h3>Simplicity and clarity</h3></li><li class="tile felt fibre stitch"><span class="num" aria-hidden="true">2</span><h3>Speed and efficiency</h3></li><li class="tile felt fibre stitch"><span class="num" aria-hidden="true">3</span><h3>Transparency</h3></li></ol><ul class="chips"><li>Opportunity: GenAI for claims</li><li>Lower cost by automating routine tasks</li><li>Data-driven insights</li></ul>
+          <ol class="grid3"><li class="tile felt wool stitch"><span class="num" aria-hidden="true">1</span><h3>Simplicity and clarity</h3></li><li class="tile felt wool stitch"><span class="num" aria-hidden="true">2</span><h3>Speed and efficiency</h3></li><li class="tile felt wool stitch"><span class="num" aria-hidden="true">3</span><h3>Transparency</h3></li></ol><ul class="chips"><li>Opportunity: GenAI for claims</li><li>Lower cost by automating routine tasks</li><li>Data-driven insights</li></ul>
         </section>
         <section class="c-sec">
           <div class="c-sh"><h2>Two sides of a claim</h2><p>The person filing it, and the person deciding it.</p></div>
-          <div class="grid2"><div class="tile felt fibre stitch"><div class="who"><span class="av" aria-hidden="true">S</span><div><b>Sarah</b><span>Small business owner and travel blogger, new customer</span></div></div><p class="q">“I have very little time and a whole lot of work I’m juggling.”</p><p>Wants comprehensive coverage, to manage policies and claims on the go, and quick support. Her journey starts with a broken leg on vacation.</p></div><div class="tile felt fibre stitch"><div class="who"><span class="av" aria-hidden="true">C</span><div><b>Clay</b><span>Claims adjudicator, 15+ years in travel insurance</span></div></div><p class="q">“My job is to make sure every claim is evaluated fairly and accurately.”</p><p>Wants accurate, efficient processing, transparent communication, and technology that cuts processing time.</p></div></div>
+          <div class="grid2"><div class="tile felt wool stitch"><div class="who"><span class="av" aria-hidden="true">S</span><div><b>Sarah</b><span>Small business owner and travel blogger, new customer</span></div></div><p class="q">“I have very little time and a whole lot of work I’m juggling.”</p><p>Wants comprehensive coverage, to manage policies and claims on the go, and quick support. Her journey starts with a broken leg on vacation.</p></div><div class="tile felt wool stitch"><div class="who"><span class="av" aria-hidden="true">C</span><div><b>Clay</b><span>Claims adjudicator, 15+ years in travel insurance</span></div></div><p class="q">“My job is to make sure every claim is evaluated fairly and accurately.”</p><p>Wants accurate, efficient processing, transparent communication, and technology that cuts processing time.</p></div></div>
         </section>
         <section class="c-sec">
           <div class="c-sh"><h2>The journey, with genAI</h2><p>Upload the documents, the app works out the claim type, you review it, and the app keeps you updated.</p></div>
@@ -67,18 +67,18 @@
         </section>
         <section class="c-sec">
           <div class="c-sh"><h2>Six features</h2><p>OCR, large language models and ML-driven claim profiling underneath.</p></div>
-          <ol class="grid3"><li class="tile felt fibre stitch"><span class="num" aria-hidden="true">1</span><h3>Form auto-fill</h3></li><li class="tile felt fibre stitch"><span class="num" aria-hidden="true">2</span><h3>Simplified resolution explainers</h3></li><li class="tile felt fibre stitch"><span class="num" aria-hidden="true">3</span><h3>Continuous validation with alerts</h3></li><li class="tile felt fibre stitch"><span class="num" aria-hidden="true">4</span><h3>AI claim profiling</h3></li><li class="tile felt fibre stitch"><span class="num" aria-hidden="true">5</span><h3>Smart document intake</h3></li><li class="tile felt fibre stitch"><span class="num" aria-hidden="true">6</span><h3>Interactive AI Q&amp;A</h3></li></ol>
+          <ol class="grid3"><li class="tile felt wool stitch"><span class="num" aria-hidden="true">1</span><h3>Form auto-fill</h3></li><li class="tile felt wool stitch"><span class="num" aria-hidden="true">2</span><h3>Simplified resolution explainers</h3></li><li class="tile felt wool stitch"><span class="num" aria-hidden="true">3</span><h3>Continuous validation with alerts</h3></li><li class="tile felt wool stitch"><span class="num" aria-hidden="true">4</span><h3>AI claim profiling</h3></li><li class="tile felt wool stitch"><span class="num" aria-hidden="true">5</span><h3>Smart document intake</h3></li><li class="tile felt wool stitch"><span class="num" aria-hidden="true">6</span><h3>Interactive AI Q&amp;A</h3></li></ol>
         </section>
         </div>
 
-        <section class="band c-band fibre mottle on-dark" aria-label="Then and today">
+        <section class="band c-band wool mottle on-dark" aria-label="Then and today">
           <div class="wrap">
-            <div class="bt"><div class="dk fibre stitch on-dark"><span class="lbl">From the original</span><h2>“Any sufficiently advanced technology is indistinguishable from magic.”</h2><p>Arthur C. Clarke. What we set out to build was an app that felt like magic. You upload documents, we figure out what you’re trying to do, file your claim for you and give you updates.</p></div></div>
+            <div class="bt"><div class="dk wool stitch on-dark"><span class="lbl">From the original</span><h2>“Any sufficiently advanced technology is indistinguishable from magic.”</h2><p>Arthur C. Clarke. What we set out to build was an app that felt like magic. You upload documents, we figure out what you’re trying to do, file your claim for you and give you updates.</p></div></div>
           </div>
         </section>
 
         <div class="wrap">
-          <nav class="c-next" aria-label="More case studies"><a href="/shipment/" class="nx felt fibre stitch"><span><small>Previous · Case 01</small>Truck &amp; Driver Management</span><span class="rnd" aria-hidden="true"><svg aria-hidden="true"><use href="#back"></use></svg></span></a><a href="/healthcare/" class="nx felt fibre stitch"><span><small>Next · Case 03</small>Healthcare and Benefits</span><span class="rnd" aria-hidden="true"><svg aria-hidden="true"><use href="#arrow"></use></svg></span></a></nav>
+          <nav class="c-next" aria-label="More case studies"><a href="/shipment/" class="nx felt wool stitch"><span><small>Previous · Case 01</small>Truck &amp; Driver Management</span><span class="rnd" aria-hidden="true"><svg aria-hidden="true"><use href="#back"></use></svg></span></a><a href="/healthcare/" class="nx felt wool stitch"><span><small>Next · Case 03</small>Healthcare and Benefits</span><span class="rnd" aria-hidden="true"><svg aria-hidden="true"><use href="#arrow"></use></svg></span></a></nav>
         </div>
       </main>
 
@@ -90,6 +90,7 @@
           <a href="https://github.com/doshi-experiments" target="_blank" rel="noopener noreferrer">GitHub<svg aria-hidden="true"><use href="#out"></use></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
         </nav>
         <a href="/genai/2025/" class="f-link" style="color:var(--ink2)">Read the 2025 version in full</a>
+        <label class="flex items-center gap-2.5 text-ink-secondary text-[.875rem] font-medium"><span>Appearance</span><select data-appearance class="box-border block flex-none w-28 min-w-0 max-w-full min-h-11 px-3.5 py-2 border border-line rounded-pill text-ink pressed font-semibold text-[.9375rem] leading-[1.55] cursor-pointer appearance-auto [&_option]:text-ink [&_option]:bg-overlay focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
       </footer>
     </div>
 
@@ -126,7 +127,7 @@
   <p id="split-note" class="visually-hidden">The 2025 case study was written and designed by hand in Framer; what you see is a replica AI rebuilt from it. The 2026 re-cut was laid out by AI from my design system, not element by element; every claim comes from the 2025 study.</p>
 
   <div class="toggle-rail">
-    <div class="toggle fibre" role="group" aria-describedby="split-note" aria-label="Which case study to show">
+    <div class="toggle wool" role="group" aria-describedby="split-note" aria-label="Which case study to show">
       <button type="button" class="seg" data-face="then" aria-pressed="false"><i aria-hidden="true"></i>Without AI</button>
       <button type="button" class="seg" data-face="now" aria-pressed="true"><i aria-hidden="true"></i>With AI</button>
     </div>

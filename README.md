@@ -16,22 +16,22 @@ The archive files stay frozen. At runtime the script rewrites the archive’s vi
 
 Without JavaScript the page is Face B alone, with every link working. With reduced motion, Face B holds still on the rose frame and the 2025 typewriter shows its whole phrase.
 
-`portfolio.js` runs the felt face of the home page: it mirrors the typed line, cycles the felt square and keeps the twin heights. The felt textures are two small tiling SVGs in `felt/`, used as background images so the grain costs one rasterisation, not a page-sized filter.
+`portfolio.js` runs the felt face of the home page: it mirrors the typed line, cycles the felt square and keeps the twin heights. The felt textures are two small tiling SVGs in `public/felt/`, used as background images so the grain costs one rasterisation, not a page-sized filter. Their class is `wool`, not `fibre`, because the shared Tailwind theme has a `fibre` utility of its own.
 
 ## Fonts and the shared design system
 
-Host Grotesk is a vendored latin variable subset in `fonts/`, under the SIL Open Font License 1.1 with its licence beside it, from Google Fonts on 18 October 2026. The glass pane's “Not AI” uses the archive’s own Playfair Display file.
+Host Grotesk comes from the design-system release, which ships the same latin variable subset under the SIL Open Font License 1.1; the build copies its licence to `fonts/` and preloads the latin file on every page. The glass pane's “Not AI” uses the archive’s own Playfair Display file.
 
-The home page and case studies do not load `@doshi-experiments/design-system`, so they have no shared header or appearance control and have a single light appearance. They mirror the design system's signal in `portfolio.css` instead: `--sig` (solid), `--sig-grad` (the gradient), `--on-sig` (white text and icons on it), `--sig-tint` (selection) and `--focus` (the link red `#A22826`). Change these together with any design-system signal change. On the charcoal preview screens `--sig` switches to the dark-mode red `#E89D9C`, so lines and dots there stay visible.
+Every page loads `@doshi-experiments/design-system` from its release tarball, through Tailwind CSS v4 (`styles/site.css`). The felt faces keep their own stylesheet, `styles/felt.css` (and `household/household.css`), in Tailwind's components layer, and it reads the shared tokens: `--g0` to `--g2`, `--ink`, `--ink2`, `--sig`, `--sig-grad`, `--on-sig`, `--sig-tint` and `--focus` are `--ds-*` values, so a design-system release changes them here too. They follow the shared System / Light / Dark appearance: the prepaint script stamps the saved choice before first paint, and each felt footer has an Appearance choice that saves it in the `sheet-theme` cookie shared with the other public sites. In Dark the surfaces and inks come from the shared dark tokens, the charcoal band sinks a step to `#262522` so it still reads as a recess, shadows turn black and stitches turn light; the dark rules sit at the end of each stylesheet. On the charcoal preview screens `--sig` switches to the dark-mode red `#E89D9C`, so lines and dots there stay visible. The 2025 face is the archive and stays as it was.
 
-Focus rings use `--focus`, which reaches at least 3:1 on oat; the bright signal does not. Cards and next links draw the ring as well as lifting, and the split knob's ring sits on a light halo so it reads over the black 2025 face and the oat face alike.
+Focus rings use `--focus`, the link red, which reaches at least 3:1 on oat (and on charcoal in Dark); the bright signal does not. Cards and next links draw the ring as well as lifting, and the split knob's ring sits on a light halo so it reads over the black 2025 face and the oat face alike.
 
-The timeline at `/versions/` loads the 0.8.1 snapshot in `design-system/`, which stays immutable and checked by CI. It follows the System appearance like the other sites, and its version slider's thumb is the signal with a white rim. Each archived version under `versions/` keeps the snapshot it shipped with.
+The timeline at `/versions/` draws the shared site header and its appearance control from the same release; `versions/timeline.css` sits after Tailwind, unlayered, with its element defaults in the base layer. Its version slider's thumb is the signal with a white rim. Each archived version under `public/versions/` keeps the snapshot it shipped with, immutable and checked by CI.
 
 ## Preview and deploy
 
-Serve the repository root with a local HTTP server, for example `python3 -m http.server 8788`. JavaScript modules need HTTP rather than opening the HTML as a file.
+`npm ci`, then `npm run dev` for a live preview or `npm run build` to write the site to `dist/` (`npm run preview` serves the build). Vite builds the six live pages: the home page, the four case studies and `/versions/`. Everything frozen, the archives under `versions/`, the generated 2025 copies, the household media, the felt tiles and the favicon, sits in `public/` and is copied byte for byte.
 
-`node tools/check-links.mjs` verifies that every local reference resolves and that each archive only points inside itself, home, or to the version history. CI runs it alongside an integrity check of every `design-system/release.json`.
+`node tools/check-links.mjs` checks the build in `dist/`: every local reference resolves and each archive only points inside itself, home, or to the version history. CI builds the site, runs it, checks the 2025 copies with `node tools/copy-2025-studies.mjs --check`, and verifies every archived `design-system/release.json`.
 
-Cloudflare deploys pushes to `main`. `wrangler.jsonc` serves the root asset directory, and `.assetsignore` includes only the site, the four case directories, the 2025 copies in `2025/`, the fonts, the shared design assets and `versions/`. There is no build command.
+Cloudflare deploys pushes to `main`: Workers Builds runs `npm run build` and `wrangler.jsonc` serves `dist/`. `public/.assetsignore` keeps the archives' `README.md` and `SOURCES.md` notes out of the deployment.
