@@ -46,8 +46,10 @@ a{color:inherit;text-decoration:none}
 .wool{position:relative;isolation:isolate}
 .wool::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background-image:url("/felt/fibre.svg");background-size:240px;mix-blend-mode:multiply;opacity:.13}
 .mottle::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("/felt/mottle.svg");background-size:960px;mix-blend-mode:soft-light;opacity:.5}
-.on-dark.wool::before{mix-blend-mode:overlay;opacity:.22}
-.on-dark.mottle::after{opacity:.35}
+/* Charcoal takes a labyrinth instead of the grain and the mottle: a seamless reaction-diffusion
+   tile (felt/maze.webp, white strokes on transparent), drawn faintly in the surface's own tone. */
+.on-dark.wool::before{background-image:url("/felt/maze.webp");background-size:var(--maze-size,214px);mix-blend-mode:normal;opacity:var(--maze-alpha,.05)}
+.on-dark.mottle::after{display:none}
 
 /* ---------- The split ---------- */
 .split{position:relative;--split:50;--knob-y:236px}
@@ -496,7 +498,7 @@ a{color:inherit;text-decoration:none}
    surfaces, inks, signal and focus already follow the shared tokens. What is redrawn here: the
    charcoal band, which is the dark page colour itself, sinks a step so it still reads as a
    recess; shadows go black; the white top highlights go faint; stitches and hairlines turn
-   light; and the wool blends as it does on the band. Each rule repeats a light rule above
+   light; and the wool becomes the charcoal labyrinth, as on the band. Each rule repeats a light rule above
    under :where([data-theme="dark"]), so it keeps that rule's specificity and wins by order. */
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -504,8 +506,8 @@ a{color:inherit;text-decoration:none}
   --dark:#262522;
   --raised:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(236,233,227,.08),0 18px 30px -24px rgba(0,0,0,.8);
 }
-:where([data-theme="dark"]) .wool::before{mix-blend-mode:overlay;opacity:.22}
-:where([data-theme="dark"]) .mottle::after{opacity:.35}
+:where([data-theme="dark"]) .wool::before{background-image:url("/felt/maze.webp");background-size:var(--maze-size,214px);mix-blend-mode:normal;opacity:var(--maze-alpha,.05)}
+:where([data-theme="dark"]) .mottle::after{display:none}
 :where([data-theme="dark"]) .knob{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(236,233,227,.16),0 10px 18px -8px rgba(0,0,0,.7)}
 :where([data-theme="dark"]) .yr-now{box-shadow:0 0 0 1px rgba(236,233,227,.16)}
 :where([data-theme="dark"]) .pane-r{background:rgba(62,61,57,.5);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(236,233,227,.08),0 40px 80px -30px rgba(0,0,0,.75)}
