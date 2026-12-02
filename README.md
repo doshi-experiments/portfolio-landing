@@ -16,7 +16,7 @@ The archive files stay frozen. At runtime the script rewrites the archive’s vi
 
 Without JavaScript the page is Face B alone, with every link working. With reduced motion, Face B holds still on the rose frame and the 2025 typewriter shows its whole phrase.
 
-`portfolio.js` runs the felt face of the home page: it mirrors the typed line, cycles the felt square and keeps the twin heights. The felt textures are two small tiling SVGs in `public/felt/` for the oat surfaces, used as background images so the grain costs one rasterisation, not a page-sized filter. Charcoal (the band, its cards, and every felt surface in Dark) takes `public/felt/maze.webp` instead: a seamless labyrinth grown by Gray-Scott reaction-diffusion on a wrapping grid, white strokes on transparent (7 KB), drawn at 5% over the surface's own colour. Their class is `wool`, not `fibre`, because the shared Tailwind theme has a `fibre` utility of its own.
+`portfolio.js` runs the felt face of the home page: it mirrors the typed line, cycles the felt square and keeps the twin heights. The felt textures are two small tiling SVGs in `public/felt/` for the oat surfaces, used as background images so the grain costs one rasterisation, not a page-sized filter. Charcoal backgrounds (the band, and in Dark the page) take `public/felt/maze.webp` instead: a seamless labyrinth grown by Gray-Scott reaction-diffusion on a wrapping grid, white strokes on transparent (7 KB), drawn at 2.2% as a faint background. Cards never carry it; they keep the grain. Their class is `wool`, not `fibre`, because the shared Tailwind theme has a `fibre` utility of its own.
 
 ## Fonts and the shared design system
 
