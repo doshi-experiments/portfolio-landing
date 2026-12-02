@@ -1,0 +1,10 @@
+/* The version timeline's stylesheet: Tailwind CSS v4 with Felt's theme (which draws the shared
+   header and the ds-button utility), then the timeline itself, unlayered, so its rules still
+   win over the button utility as they won over components.css. */
+@import "tailwindcss" source(none);
+@source "./index.html";
+@source "./timeline.js";
+@import "@doshi-experiments/design-system/tailwind.css";
+/* No page here uses the React components, so their classes are not generated. */
+@source not "../node_modules/@doshi-experiments/design-system/dist/ui.js";
+@import "./timeline.css";

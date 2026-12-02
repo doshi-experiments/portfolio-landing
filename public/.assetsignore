@@ -1,0 +1,3 @@
+# The build output is the site, apart from the repository notes kept beside each archive.
+versions/**/README.md
+versions/**/SOURCES.md

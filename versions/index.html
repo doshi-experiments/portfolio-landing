@@ -4,18 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Every version of this page · Rishabh Doshi</title>
+<meta name="theme-color" content="#E7E4DE">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="The portfolio is under construction. The experiments work. Every version of this page since the hand-made one from 2025.">
-<script src="/design-system/prepaint.js"></script>
 <script>document.documentElement.dataset.engine=matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'active'</script>
-<link rel="stylesheet" href="/design-system/tokens.css">
-<link rel="stylesheet" href="/design-system/components.css">
-<link rel="stylesheet" href="/versions/timeline.css">
-<script defer src="/design-system/metadata.js"></script>
+<link rel="stylesheet" href="/versions/page.css">
 <script type="module" src="/versions/timeline.js"></script>
 </head>
-<body>
-<a class="ds-skip-link" href="#content">Skip to content</a>
+<body class="fibre">
+<a class="skip-link" href="#content">Skip to content</a>
 <div class="site-header-slot" id="site-header"></div>
 <main id="content" tabindex="-1">
   <div class="column">
@@ -87,7 +84,7 @@
 <button class="ds-button" data-variant="ghost" id="rebuild" type="button" hidden>Start over</button>
 <div id="progress" aria-hidden="true"></div>
 <script type="module">
-import { mountSiteHeader } from '/design-system/site.js';
+import { mountSiteHeader } from '@doshi-experiments/design-system/site';
 mountSiteHeader(document.getElementById('site-header'), {project:'portfolio',showProjectTitle:false});
 </script>
 </body>

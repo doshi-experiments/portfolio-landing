@@ -4,7 +4,7 @@
    scripted chat, the bear card, the before-and-after meds rows, the build loop and the viewer.
    Design: the "Household case study" canvas, Option B, October 2026. */
 
-.hh{--link:#A22826;position:relative;display:flex;flex-direction:column;min-height:100vh;background:var(--g0);overflow-x:clip}
+.hh{--link:var(--ds-action-link);position:relative;display:flex;flex-direction:column;min-height:100vh;background:var(--g0);overflow-x:clip}
 .hh main{display:block}
 .hh [data-ch]{scroll-margin-top:84px}
 
@@ -116,7 +116,7 @@
 .btns{display:flex;gap:8px;margin-top:10px}
 .cb{flex:1;min-height:36px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--g0);box-shadow:0 0 0 1px rgba(38,38,36,.1);font-size:13.5px;font-weight:600}
 .cb.go{animation:press 24s linear infinite both}
-@keyframes press{0%,57%{background:#E7E4DE;color:#262624}58%,96%{background:#C8312F;color:#FFFFFF}100%{background:#E7E4DE;color:#262624}}
+@keyframes press{0%,57%{background:var(--g0);color:var(--ink)}58%,96%{background:#C8312F;color:#FFFFFF}100%{background:var(--g0);color:var(--ink)}}
 .m1{animation-name:k1}.m2{animation-name:k2}.m3{animation-name:k3}.m4{animation-name:k4}.m5{animation-name:k5}.m6{animation-name:k6}.m7{animation-name:k7}.m8{animation-name:k8}
 @keyframes k1{0%,4%{max-height:0;opacity:0}6%,96%{max-height:300px;opacity:1}100%{max-height:300px;opacity:0}}
 @keyframes k2{0%,12%{max-height:0;opacity:0}14%,96%{max-height:300px;opacity:1}100%{max-height:300px;opacity:0}}
@@ -149,7 +149,7 @@
 .out em{align-self:flex-start;padding:2px 10px;border-radius:999px;font-style:normal;font-size:12px;font-weight:600}
 .out em.hi{background:var(--sig-grad);color:var(--on-sig)}
 .out em.mid{background:#F1E1B5;color:#6A4C00}
-.out em.low{background:#F3D2CE;color:#962620}
+.out em.low{background:var(--ds-error-bg);color:var(--ds-error-text)}
 
 /* Screen recordings in felt frames, with a way to see them bigger */
 .shot{position:relative;padding:14px;--r:32px;border-radius:32px}
@@ -179,7 +179,7 @@
 .dose{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--dark)}
 .dose.ok{background:var(--sig-grad)}
 .gap{position:absolute;top:-4px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;transform:translateX(-50%);white-space:nowrap}
-.gap.bad{background:#F3D2CE;color:#962620}
+.gap.bad{background:var(--ds-error-bg);color:var(--ds-error-text)}
 .gap.good{background:#DCE6D3;color:#2E5A29}
 .months{position:relative;display:grid;grid-template-columns:230px repeat(4,minmax(0,1fr));gap:0 20px;font-size:12px;font-weight:500;color:var(--ink2)}
 
@@ -237,3 +237,17 @@
   .m{max-height:300px;opacity:1}
   .cb.go{background:#C8312F;color:#FFFFFF}
 }
+
+/* Dark: Case 04's own surfaces in charcoal, as styles/felt.css does for the shared pieces. The
+   map, phone and bear card are dark objects already and stay as they are. */
+:where([data-theme="dark"]) .spy{background:rgba(62,61,57,.94);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(236,233,227,.1),0 10px 24px -14px rgba(0,0,0,.7)}
+:where([data-theme="dark"]) .stage,:where([data-theme="dark"]) .loop{box-shadow:inset 0 2px 8px rgba(0,0,0,.4)}
+:where([data-theme="dark"]) .rules li{border-bottom-color:rgba(236,233,227,.16)}
+:where([data-theme="dark"]) .pill{box-shadow:inset 0 2px 5px rgba(0,0,0,.35)}
+:where([data-theme="dark"]) .track{box-shadow:inset 0 2px 4px rgba(0,0,0,.45)}
+:where([data-theme="dark"]) .track i{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(236,233,227,.14),0 4px 6px -2px rgba(0,0,0,.5)}
+:where([data-theme="dark"]) .chat-top{border-bottom-color:rgba(236,233,227,.14)}
+:where([data-theme="dark"]) .cb{box-shadow:0 0 0 1px rgba(236,233,227,.12)}
+:where([data-theme="dark"]) .big{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(236,233,227,.1),0 6px 10px -6px rgba(0,0,0,.65)}
+:where([data-theme="dark"]) .line{box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+:where([data-theme="dark"]) .tick{background:rgba(236,233,227,.2)}
