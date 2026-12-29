@@ -8,7 +8,7 @@
     "preview": "vite preview --port 8788"
   },
   "devDependencies": {
-    "@doshi-experiments/design-system": "file:doshi-experiments-design-system-0.15.0.tgz",
+    "@doshi-experiments/design-system": "file:doshi-experiments-design-system-1.0.1.tgz",
     "@tailwindcss/vite": "4.3.5",
     "tailwindcss": "4.3.5",
     "vite": "8.3.6",
